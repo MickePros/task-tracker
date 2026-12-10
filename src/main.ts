@@ -58,3 +58,61 @@ if (isCompleted) {
 } else if (remainingMinutes === 0) {
     console.log("Warning: No estimated time remaining!");
 }
+
+
+
+
+
+
+const tasks: string[] = [
+    "Learn TypeScript",
+    "Practice CSS"
+]
+
+function addTask(title: string): void {
+    if (taskExists(title)) {
+        console.log("Task already exists");
+        return;
+    }
+
+    tasks.push(title);
+    console.log(`Task added: ${title}`);
+}
+
+function removeTask(title: string): void {
+    const index = tasks.indexOf(title);
+
+    if (index === -1) {
+        console.log("Task not found");
+        return;
+    }
+
+    tasks.splice(index, 1);
+    console.log(`Task removed: ${title}`);
+}
+
+function taskExists(title: string): boolean {
+    return tasks.includes(title);
+}
+
+function displayTasks(): void {
+    console.log(`
+********************
+    TASK TRACKER
+********************
+`);
+
+    if (tasks.length === 0) {
+        console.log("No tasks available");
+    } else {
+        tasks.forEach((task, index) => {
+            console.log(`${index + 1}. ${task}`);
+        });
+    }
+}
+
+addTask("Learn React");
+removeTask("Learn React");
+addTask("Learn React");
+console.log(taskExists("Learn React"));
+displayTasks();
